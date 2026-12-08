@@ -9,8 +9,8 @@
   var SIN30 = 0.5;
 
   var COLS = 4, ROWS = 3;
-  var SX = 200, SY = 170;
-  var DW = 140, DD = 96, DH = 42;
+  var SX = 206, SY = 198;
+  var DW = 138, DD = 94, DH = 42;
   var ROOM = { x0: -320, x1: 1080, y0: -280, y1: 760 };
   var WALL_H = 620;
 
@@ -108,12 +108,12 @@
 
   function plate(dept, px, py, activeId) {
     var p = iso(px + DW / 2, py + DD, 0);
-    var w = Math.max(84, dept.name.length * 7.6 + 20);
+    var w = Math.max(78, dept.name.length * 7.2 + 18);
     return '<g class="desk-plate-wrap" data-for="' + dept.id + '" pointer-events="none">' +
       '<g class="desk-plate' + (dept.id === activeId ? ' active' : '') + '">' +
-      '<rect class="desk-plate-bg" x="' + (p[0] - w / 2).toFixed(1) + '" y="' + (p[1] + 14).toFixed(1) +
-      '" width="' + w.toFixed(1) + '" height="28" rx="9"/>' +
-      '<text class="desk-plate-text" x="' + p[0].toFixed(1) + '" y="' + (p[1] + 33).toFixed(1) +
+      '<rect class="desk-plate-bg" x="' + (p[0] - w / 2).toFixed(1) + '" y="' + (p[1] + 8).toFixed(1) +
+      '" width="' + w.toFixed(1) + '" height="26" rx="8"/>' +
+      '<text class="desk-plate-text" x="' + p[0].toFixed(1) + '" y="' + (p[1] + 26).toFixed(1) +
       '" text-anchor="middle" direction="rtl">' + dept.name + '</text>' +
       '</g></g>';
   }
@@ -201,7 +201,7 @@
 
     // براويز على الحيطة
     [[-60, 60], [120, 250], [700, 830]].forEach(function (r) {
-      var x0 = r[0], x1 = r[1], z0 = 60, z1 = 118;
+      var x0 = r[0], x1 = r[1], z0 = 34, z1 = 92;
       parts.push(poly([pt(x0, ROOM.y0, z0), pt(x1, ROOM.y0, z0), pt(x1, ROOM.y0, z1), pt(x0, ROOM.y0, z1)],
                       'fill="#8fb6ff" fill-opacity=".13" stroke="#9dc0ff" stroke-opacity=".34" stroke-width="2"'));
       parts.push('<line x1="' + iso(x0 + 12, ROOM.y0, (z0 + z1) / 2)[0].toFixed(1) + '" y1="' + iso(x0 + 12, ROOM.y0, (z0 + z1) / 2)[1].toFixed(1) +
