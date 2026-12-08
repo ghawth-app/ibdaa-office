@@ -777,3 +777,55 @@ body.light .kpi{ background:linear-gradient(180deg,#fff,#f3f8ff); }
 @media (prefers-reduced-motion: reduce){
   *{ animation-duration:.001ms !important; transition-duration:.001ms !important; }
 }
+
+/* ==========================================================================
+   الواجهة الفاتحة — مطابقة لشكل الصورة المرجعية: شريط علوي كحلي،
+   سايدبار أبيض، مكتب بخلفية رمادية غامقة، وشريط سفلي كحلي.
+   ========================================================================== */
+body{ background:#eef1f6; }
+
+.topbar{
+  background:#1e293b;
+  border-bottom:1px solid #131c2b;
+  padding:11px 22px;
+}
+.brand-text h1{ color:#fff; }
+.brand-text p{ color:#94a6c0; }
+.clock{ background:rgba(255,255,255,.07); border-color:rgba(255,255,255,.14); }
+.clock-time{ color:#fff; }
+.clock-date{ color:#a7b7cd; }
+.icon-btn{ background:rgba(255,255,255,.07); border-color:rgba(255,255,255,.14); color:#dbe6f5; }
+.icon-btn:hover{ background:#2f6bf6; color:#fff; border-color:#2f6bf6; }
+
+.sidebar{
+  background:#ffffff;
+  border:1px solid #e3e8f0;
+  box-shadow:0 8px 24px rgba(23,38,70,.07);
+}
+.side-head{ color:#33415c; }
+.side-count{ color:#2f6bf6; background:#eef4ff; border-color:#dbe6ff; }
+.side-item{ color:#3c4a63; }
+.side-item:hover{ background:#f2f6fc; color:#101d33; }
+.side-item.active{ background:#1e293b; color:#fff; border-color:#1e293b; box-shadow:none; }
+.side-item.active .side-icon{ background:rgba(255,255,255,.16); color:#fff; }
+.side-icon{ background:#eef3fb; border-color:#e2e9f4; color:#3f6fd0; }
+.side-badge{ background:#eef3fb; color:#3f6fd0; }
+.side-foot{ border-top:1px solid #e8edf5; }
+.side-cta{ background:#2f6bf6; border-color:#2f6bf6; color:#fff; }
+.side-cta:hover{ box-shadow:0 10px 22px rgba(47,107,246,.35); }
+
+.office{ background:#3b4048; border-color:#2e333a; box-shadow:0 8px 24px rgba(23,38,70,.14); }
+.office-title{ color:#fff; }
+.office-sub{ color:#b9c2cf; }
+.office-tag{ color:#e2ebf7; background:rgba(255,255,255,.10); border-color:rgba(255,255,255,.20); }
+
+.bar-btn{ background:#1e293b; border-color:#1e293b; color:#e8eef8; }
+.bar-btn:hover{ background:#2a384e; color:#fff; }
+.bar-btn.primary{ background:#2f6bf6; border-color:#2f6bf6; color:#fff; }
+.bar-btn.primary:hover{ background:#3d78ff; }
+
+.desk-label{ transition:transform .16s ease; }
+.desk-label rect{ transition:fill .16s ease; }
+.desk:hover ~ .desk-label rect{ fill:#2f6bf6; }
+.desk.is-active .desk-glow{ opacity:.5; }
+.desk-label.active rect{ fill:#2f6bf6; }
