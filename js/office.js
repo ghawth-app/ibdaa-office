@@ -154,6 +154,12 @@
     }
     parts.push('<g stroke="#a9c6ff" stroke-opacity=".075" stroke-width="1">' + grid.join('') + '</g>');
 
+    // سجادة تحت المكاتب
+    parts.push(poly([pt(-70, -70, 0), pt(maxPx + 70, -70, 0), pt(maxPx + 70, maxPy + 70, 0), pt(-70, maxPy + 70, 0)],
+                    'fill="#2f6bf6" fill-opacity=".10" stroke="#7fb0ff" stroke-opacity=".22" stroke-width="3"'));
+    parts.push(poly([pt(-20, -20, 0), pt(maxPx + 20, -20, 0), pt(maxPx + 20, maxPy + 20, 0), pt(-20, maxPy + 20, 0)],
+                    'fill="none" stroke="#9dc4ff" stroke-opacity=".14" stroke-width="2"'));
+
     // الحيطة الشمالية (خلف المكاتب)
     parts.push(poly([pt(FX0, ROOM.y0, 0), pt(FX1, ROOM.y0, 0), pt(FX1, ROOM.y0, WALL_H), pt(FX0, ROOM.y0, WALL_H)],
                     'fill="url(#wallG)"'));
@@ -193,6 +199,16 @@
       });
     })();
 
+    // براويز على الحيطة
+    [[-60, 60], [120, 250], [700, 830]].forEach(function (r) {
+      var x0 = r[0], x1 = r[1], z0 = 60, z1 = 118;
+      parts.push(poly([pt(x0, ROOM.y0, z0), pt(x1, ROOM.y0, z0), pt(x1, ROOM.y0, z1), pt(x0, ROOM.y0, z1)],
+                      'fill="#8fb6ff" fill-opacity=".13" stroke="#9dc0ff" stroke-opacity=".34" stroke-width="2"'));
+      parts.push('<line x1="' + iso(x0 + 12, ROOM.y0, (z0 + z1) / 2)[0].toFixed(1) + '" y1="' + iso(x0 + 12, ROOM.y0, (z0 + z1) / 2)[1].toFixed(1) +
+                 '" x2="' + iso(x1 - 12, ROOM.y0, (z0 + z1) / 2)[0].toFixed(1) + '" y2="' + iso(x1 - 12, ROOM.y0, (z0 + z1) / 2)[1].toFixed(1) +
+                 '" stroke="#cfe0ff" stroke-opacity=".28" stroke-width="3" stroke-linecap="round"/>');
+    });
+
     // ضوء
     parts.push('<ellipse cx="' + iso(maxPx / 2, maxPy / 2, 0)[0].toFixed(0) + '" cy="' +
                iso(maxPx / 2, maxPy / 2, 0)[1].toFixed(0) + '" rx="560" ry="300" fill="url(#poolG)"/>');
@@ -203,8 +219,11 @@
     }
     var sorted = list.slice().sort(function (a, b) { return (a.px + a.py) - (b.px + b.py); });
 
-    parts.push(plant(ROOM.x0 + 40, ROOM.y1 - 60));
-    parts.push(plant(ROOM.x1 - 40, ROOM.y0 + 30));
+    parts.push(plant(ROOM.x0 + 60, ROOM.y1 - 120));
+    parts.push(plant(ROOM.x1 - 60, ROOM.y0 + 40));
+    parts.push(plant(-60, 700));
+    parts.push(plant(880, -60));
+    parts.push(plant(880, 620));
 
     sorted.forEach(function (d) {
       parts.push(deskGroup(d.dept, d.px, d.py, d.i, activeId));
@@ -236,8 +255,12 @@
         var need2 = bw / target - bh;
         y0 -= need2 / 2; y1 += need2 / 2;
       }
-      svg.setAttribute('viewBox', x0.toFixed(0) + ' ' + y0.toFixed(0) + ' ' +
-                       (x1 - x0).toFixed(0) + ' ' + (y1 - y0).toFixed(0));
+      // تقريب بسيط: يقلّل الفراغ حوالين المكاتب
+      var zoom = 0.90;
+      var cx = (x0 + x1) / 2, cy = (y0 + y1) / 2;
+      var w2 = (x1 - x0) * zoom, h2 = (y1 - y0) * zoom;
+      svg.setAttribute('viewBox', (cx - w2 / 2).toFixed(0) + ' ' + (cy - h2 / 2).toFixed(0) + ' ' +
+                       w2.toFixed(0) + ' ' + h2.toFixed(0));
     }
     fit();
 
