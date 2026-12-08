@@ -124,7 +124,7 @@
 
   function bubbleHTML(m, dept) {
     var me = m.r === 'user';
-    var src = m.src === 'data' ? '<span class="src">من بياناتك — من غير نت</span>'
+    var src = m.src === 'data' ? '<span class="src">من بياناتك مباشرة</span>'
             : (m.src === 'ai' ? '' : '');
     return '<div class="msg ' + (me ? 'me' : 'ai') + '">' +
       (me ? '' : '<div class="msg-avatar">' + Office.icon('sparkle') + '</div>') +
@@ -202,7 +202,8 @@
     if (!text || busy[deptId]) return;
     addMsg(deptId, 'user', text, 'user');
 
-    var local = Office.localAnswer(deptId, text);
+    var wantsWork = /اعمل|اعملي|اعملّي|اكتب|اقترح|جهّز|جهز|خطط|رتّب|رتب|ساعدني|اشرح|حلّل|حلل|فكّر|فكر/.test(text);
+    var local = (!wantsWork && text.trim().length <= 45) ? Office.localAnswer(deptId, text) : null;
     if (local) {
       addMsg(deptId, 'ai', local, 'data');
       paint(deptId);
